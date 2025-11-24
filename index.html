@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صانع السيرة الذاتية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="input-form">
+            <h2>📝 بيانات السيرة الذاتية</h2>
+            <form id="resumeForm">
+                
+                <fieldset>
+                    <legend>المعلومات الشخصية</legend>
+                    <input type="text" id="name" placeholder="الاسم الكامل" required>
+                    <input type="email" id="email" placeholder="البريد الإلكتروني" required>
+                    <input type="tel" id="phone" placeholder="رقم الهاتف">
+                    <input type="text" id="address" placeholder="العنوان">
+                    <textarea id="summary" placeholder="ملخص شخصي موجز"></textarea>
+                </fieldset>
+
+                <fieldset>
+                    <legend>الخبرة المهنية</legend>
+                    <div id="experienceFields">
+                        </div>
+                    <button type="button" id="addExperience" class="add-btn">➕ أضف خبرة</button>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>المؤهلات التعليمية</legend>
+                    <div id="educationFields">
+                        </div>
+                    <button type="button" id="addEducation" class="add-btn">➕ أضف مؤهل</button>
+                </fieldset>
+
+                <button type="submit" class="update-btn">تحديث العرض</button>
+            </form>
+        </aside>
+
+        <main class="resume-preview">
+            <header>
+                <h1 id="preview-name">اسمك هنا</h1>
+                <p id="preview-contact">البريد | الهاتف | العنوان</p>
+            </header>
+            
+            <section class="section-summary">
+                <h2>ملخص</h2>
+                <p id="preview-summary">اكتب ملخصًا موجزًا عن أهدافك ومهاراتك الرئيسية.</p>
+            </section>
+            
+            <section class="section-experience">
+                <h2>الخبرة المهنية</h2>
+                <div id="preview-experience-list">
+                    <div class="job-item">
+                        <h3>مطور ويب - شركة X</h3>
+                        <p class="dates">2020 - 2024</p>
+                        <ul>
+                            <li>وصف لإنجاز رئيسي.</li>
+                            <li>وصف لمسؤولية رئيسية.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section-education">
+                <h2>التعليم</h2>
+                <div id="preview-education-list">
+                    </div>
+            </section>
+
+            <button id="printBtn" class="print-btn">🖨️ طباعة أو حفظ PDF</button>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

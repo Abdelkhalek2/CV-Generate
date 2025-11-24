@@ -1,0 +1,209 @@
+/* 1. التنسيق الأساسي للتطبيق */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f7f6;
+    direction: rtl;
+    margin: 0;
+    padding: 0;
+    line-height: 1.5;
+}
+
+.app-container {
+    display: grid;
+    /* Grid: عمود للنموذج (400px) وعمود للعرض (الباقي) */
+    grid-template-columns: 400px 1fr; 
+    min-height: 100vh;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. تنسيق نموذج الإدخال (Sidebar) */
+.input-form {
+    background-color: #ffffff;
+    padding: 30px 20px;
+    border-left: 1px solid #ddd;
+    overflow-y: auto; /* للسماح بالتمرير إذا كان النموذج طويلاً */
+}
+
+.input-form h2 {
+    color: #007bff;
+    margin-bottom: 20px;
+}
+
+/* تنسيق عناصر النموذج */
+#resumeForm input[type="text"],
+#resumeForm input[type="email"],
+#resumeForm input[type="tel"],
+#resumeForm textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+#resumeForm textarea {
+    min-height: 100px;
+}
+
+/* تنسيق حقول المجموعات (Fieldsets) */
+fieldset {
+    border: 1px solid #e0e0e0;
+    padding: 20px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+legend {
+    font-weight: bold;
+    color: #333;
+    padding: 0 10px;
+}
+
+.add-btn, .update-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.add-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.add-btn:hover {
+    background-color: #218838;
+}
+
+.update-btn {
+    background-color: #007bff;
+    color: white;
+    width: 100%;
+    font-size: 1.1rem;
+}
+
+.update-btn:hover {
+    background-color: #0056b3;
+}
+
+
+/* 3. تنسيق عرض السيرة الذاتية (Preview) */
+.resume-preview {
+    background-color: #ffffff;
+    padding: 40px;
+    max-width: 800px;
+    margin: 50px auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    min-height: 900px;
+}
+
+.resume-preview header {
+    border-bottom: 3px solid #333;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.resume-preview header h1 {
+    color: #333;
+    margin-bottom: 5px;
+}
+
+/* تنسيق الأقسام */
+.resume-preview section {
+    margin-bottom: 30px;
+}
+
+.resume-preview section h2 {
+    color: #007bff;
+    border-bottom: 1px solid #007bff;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+    text-align: right;
+}
+
+/* تنسيق قائمة الخبرات والتعليم */
+.job-item, .education-item {
+    margin-bottom: 20px;
+    border-right: 3px solid #ccc;
+    padding-right: 15px;
+}
+
+.job-item h3, .education-item h3 {
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.job-item .dates, .education-item .dates {
+    color: #6c757d;
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.job-item ul {
+    list-style-type: disc;
+    padding-right: 25px;
+    margin-top: 10px;
+}
+
+/* 4. تنسيق زر الطباعة */
+.print-btn {
+    background-color: #dc3545;
+    color: white;
+    padding: 15px 25px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.print-btn:hover {
+    background-color: #c82333;
+}
+
+/* 5. الاستجابة للأجهزة الصغيرة */
+@media (max-width: 800px) {
+    .app-container {
+        /* على الشاشات الصغيرة، يصبح التصميم عمودياً */
+        grid-template-columns: 1fr; 
+    }
+    
+    .resume-preview {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .input-form {
+        border-left: none;
+        border-bottom: 1px solid #ddd;
+    }
+}
+
+/* 6. تنسيق خاص بالطباعة (Media Query for Print) */
+/* هذا سيجعل الواجهة نظيفة ومناسبة للحفظ كـ PDF */
+@media print {
+    .input-form, .print-btn {
+        display: none !important; /* إخفاء النموذج وزر الطباعة */
+    }
+
+    .resume-preview {
+        /* إزالة الظل والهوامش عند الطباعة */
+        box-shadow: none !important; 
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+    }
+    
+    body {
+        background: white;
+    }
+}
